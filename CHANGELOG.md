@@ -24,6 +24,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and then `application_fee_amount`. Its type changed from `?int` to `?float`.
 - `Payment::$subStatus` is now read from `substatus` (the current field name),
   falling back to the legacy `sub_status`.
+- `RefundResponse::$amount` changed from `?int` to `?float`, so fractional
+  refund amounts (the API returns `number`) are no longer silently coerced to
+  `null` by an int-only type guard.
 
 ## [0.0.1] - 2026-05-15
 

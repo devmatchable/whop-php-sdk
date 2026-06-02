@@ -62,7 +62,7 @@ final class PaymentResourceTest extends TestCase
 
     public function testGetReturnsPaymentDto(): void
     {
-        $this->http->willReturn(200, '{"id":"pay_1","status":"paid","amount":2500,"currency":"USD"}');
+        $this->http->willReturn(200, '{"id":"pay_1","status":"paid","total":25.0,"currency":"USD"}');
 
         $payment = $this->resource->get('pay_1');
 
@@ -72,6 +72,7 @@ final class PaymentResourceTest extends TestCase
         self::assertSame('https://api.whop.com/api/v1/payments/pay_1', (string) $req->getUri());
         self::assertInstanceOf(Payment::class, $payment);
         self::assertSame('pay_1', $payment->id);
+        self::assertSame(25.0, $payment->total);
     }
 
     public function testRefundWithoutAmountSendsEmptyBody(): void
