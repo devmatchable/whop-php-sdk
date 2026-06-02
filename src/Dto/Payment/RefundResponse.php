@@ -12,7 +12,7 @@ final readonly class RefundResponse
         public string $refundId,
         public ?string $paymentId,
         public ?string $status,
-        public ?int $amount,
+        public ?float $amount,
     ) {
     }
 
@@ -35,7 +35,7 @@ final readonly class RefundResponse
             refundId: $refundId,
             paymentId: \is_string($paymentId) ? $paymentId : null,
             status: \is_string($status) ? $status : null,
-            amount: \is_int($amount) ? $amount : null,
+            amount: \is_int($amount) || \is_float($amount) ? $amount : null,
         );
     }
 }
